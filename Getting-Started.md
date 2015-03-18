@@ -1,13 +1,20 @@
+Introduction to using web-test-framework
+=================
+
 This project is a framework for building Java Maven TestNG Selenium UI Tests that makes it easy to get started and provides robust functionality to help you write powerful automated web UI tests without a lot of code.
 
 To get started download the framework and create a project on your local machine as follows:
 
+```
 git clone https://github.com/BenjaminLimb/web-test-framework.git
 mvn install -fweb-test-framework/archetype/pom.xml 
 mvn archetype:generate -DarchetypeGroupId=org.syftkog.archetype -DarchetypeArtifactId=web-test-framework-archetype
 
-Enter your desired properties as propmpted. Press [ENTER] to accept the properties configuration. Ex
-
+```
+Enter your desired properties as propmpted.
+Press [ENTER] to accept the properties configuration.
+Ex
+```
 ~/sandbox/temp git clone https://github.com/BenjaminLimb/web-test-framework.git
 Cloning into 'web-test-framework'...
 remote: Counting objects: 358, done.
@@ -94,3 +101,6 @@ package: org.example
 [INFO] Final Memory: 15M/245M
 [INFO] ------------------------------------------------------------------------
 ~/sandbox/temp 
+
+```
+
