@@ -13,7 +13,7 @@ mvn archetype:generate -DarchetypeGroupId=org.syftkog.archetype -DarchetypeArtif
 ```
 Enter your desired properties as propmpted.
 Press [ENTER] to accept the properties configuration.
-Ex
+Example:
 ```
 ~/sandbox/temp git clone https://github.com/BenjaminLimb/web-test-framework.git
 Cloning into 'web-test-framework'...
