@@ -14,4 +14,5 @@ a. * Turn off automatic updates so that when new versions of firefox come out yo
 <https://addons.mozilla.org/en-US/firefox/addon/firefinder-for-firebug/>
 
 5. Configure Selenium to use your firefox profile
-Set the property webdriver.firefox.profile <https://code.google.com/p/selenium/wiki/FirefoxDriver>
+Set the property webdriver.firefox.profile=yourProfileNameHere
+<https://code.google.com/p/selenium/wiki/FirefoxDriver>
