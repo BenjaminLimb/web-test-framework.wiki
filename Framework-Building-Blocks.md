@@ -4,11 +4,61 @@ There are many framework building blocks and principles that can be used indepen
 
 ### Driver 
 - performs and logs actions together with Pages and Elements
+- extends the Selenium WebDriver so if you can't do it natively using this framework, just dive into all the Selenium goodness.
+```java
+// Give me a driver. I don't care what kind. (By default it will instantiate a firefox browser)
+Driver driver = DriverFactory.getDriver();
 
+// I need a chrome driver
+DesiredCapabilities caps = DesiredCapabilitiesFactory.chrome();    
+WebDriver driver = factory.getDriver(caps);
+
+// So like, I want to leverage this framework and use this sweet new driver with my existing WebDriver.
+WebDriver webDriver = new FirefoxDriver(); // Let's get a plain Selenium WebDriver
+driver.navigate().to("https://google.com");
+
+Driver coolDriver = new Driver(webDriver); 
+coolDriver.prepareToNavigateToNewUrl();
+coolDriver.navigate().to("http://yahoo.com");
+```
 ### Page objects 
 - model web pages and provide an easy way to do complex things. They define the page to be tested and organize custom helper functions used for testing.
 Pages are used to organize Elements that will be interacted with. This also contains the logic for determining when a page is loaded, what url a page is expected to have, and other additional page level tasks.
+```java 
+package org.example.pages;
 
+import org.syftkog.web.test.framework.HasDriver;
+import org.syftkog.web.test.framework.Page;
+import org.syftkog.web.test.framework.elements.Textbox;
+
+
+/**
+ *
+ * @author BenjaminLimb
+ */
+public class GoogleHomePage extends Page<GoogleHomePage> {
+
+  /**
+   * Declare the page url or path expected
+   */
+  public static String url = "https://google.com";
+
+  /**
+   * Let's add an element
+   */
+  public Textbox searchBox = new Textbox(this,"Search Textbox","[name='q']");
+    
+  /**
+   * This is the page constructor. It's especially important because it passes the url to the base Page object.
+   * @param hasDriver
+   */
+  public GoogleHomePage(HasDriver hasDriver) {
+        super(hasDriver, url);
+    }
+
+}
+
+```
 ### Elements 
 - provide helper functions that do a lot of heavy lifting for you. They are a model representation of a page element. There are several built in Elements that extend the base Element class. They include:
 
@@ -25,11 +75,29 @@ Pages are used to organize Elements that will be interacted with. This also cont
 
 ### States
 - are built in functions that return the immediate boolean state of an Element or Page. They are useful to direct test flow.
+```java
+// Check to see if the page is loaded and ready for interaction. It calls isCorrectPage() and isLoadContionMet().
+boolean loaded = page.isLoaded(); 
 
+// Check that the correct URL is loaded by checking against the defined URL in the Page object.
+boolean correctPage = page.isCorrectPage();
+
+/** 
+ * Check that a customizable load condition is met
+ * isLoadConditionMet is an overridable method to be used in Page objects that determines a page is ready.
+ * the default behavior of this function is to simply return true. 
+ */
+boolean loadConditionMet = page.isLoadConditionMet(); 
+```
 ### Waits
 - are built in functions that wait for expected conditions before continuing up until a timeout period. 
 - should only be used if immediately calling an Assert on an element would return a false result.
 - provide human readable text log entries when called.
+```
+page.waitUntil.loaded()
+page.waitUntil.correctPage()
+page.waitUntil.
+```
 
 ### Asserts
 - are built in functions that assert a page or element reaches an expected state before a timeout period.
