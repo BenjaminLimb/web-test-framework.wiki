@@ -1,5 +1,4 @@
-Introduction to creating a new  web-test-framework project.
-=================
+
 
 This project is a framework for building Java Maven TestNG Selenium UI Tests that makes it easy to get started and provides robust functionality to help you write powerful automated web UI tests without a lot of code.
 
