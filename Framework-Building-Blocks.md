@@ -94,12 +94,43 @@ boolean loadConditionMet = page.isLoadConditionMet();
 - should only be used if immediately calling an Assert on an element would return a false result.
 - provide human readable text log entries when called.
 ```
-page.waitUntil.loaded()
-page.waitUntil.correctPage()
-page.waitUntil.
+page.waitUntil().loaded();
+page.waitUntil().correctPage();
+page.waitUntil().jQueryToExist();
+page.waitUntil().jQueryNotActive();
+
+element.waitUntil().isDisplayed(timeoutInSeconds);
+element.waitUntil().isSelected(timeoutInSeconds);
+element.waitUntil().isNotSelected(timeoutInSeconds);
+element.waitUntil().isEqualTo(text, timeoutInSeconds);
+element.waitUntil().isNotEqualTo(text, timeoutInSeconds);
+element.waitUntil().containsText(text, timeoutInSeconds);
+element.waitUntil().doesNotContainsText(text, timeoutInSeconds);
+element.waitUntil().isEnabled(timeoutInSeconds);
+element.waitUntil().isNotEnabled(timeoutInSeconds);
+
 ```
 
 ### Asserts
 - are built in functions that assert a page or element reaches an expected state before a timeout period.
 - provide human readable text log entries when called.
 
+```
+page.assertPage().correctURL();
+page.assertPage().loaded();
+
+element.assertElement().isEnabled();
+element.assertElement().isNotEnabled();
+element.assertElement().isDisplayed();
+element.assertElement().isNotDisplayed();
+element.assertElement().isGreaterThan(number);
+element.assertElement().isLessThan(number);
+element.assertElement().containsText(text);
+element.assertElement().doesNotContainText(text);
+element.assertElement().equals(text);
+element.assertElement().doesNotEqual(text);
+element.assertElement().isSelected();
+element.assertElement().isNotSelected();
+element.assertElement().selectedStateIs(booleanState);
+
+```
